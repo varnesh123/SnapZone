@@ -1,0 +1,40 @@
+# SnapZone .gitignore
+# Never commit (per Blueprint.md section 8):
+# - Virtual environments
+# - Secrets
+# - Uploaded user images
+# - Local database files
+# - Temporary files
+
+# Environment / secrets
+.env
+.env.local
+*.secret
+*.key
+
+# Python / backend
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+.env
+
+# SQLite / local database
+*.db
+*.sqlite
+*.sqlite3
+
+# User uploads / storage (image files excluded by extension patterns below)
+*.jpg
+*.jpeg
+*.png
+*.webp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
