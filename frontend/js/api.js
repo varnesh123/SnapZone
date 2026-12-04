@@ -7,7 +7,7 @@ const API = (() => {
   // ------------------------------------------------------------------ Config
   const CONFIG = {
     // Set to false to use the real FastAPI backend.
-    mock: true,
+    mock: false,
 
     // Base URL for real backend mode.
     baseURL: "http://localhost:8000",
@@ -89,6 +89,35 @@ const API = (() => {
 
   function nowISO() {
     return new Date().toISOString();
+  }
+
+  // ------------------------------------------------------------------ Field mapping (real backend -> frontend)
+  // The backend returns snake_case fields (original_name, mime_type,
+  // file_size, created_at). The frontend UI expects camelCase fields
+  // (filename, type, size, uploadedAt). Map backend responses so the
+  // rest of the application works unchanged regardless of API mode.
+  function mapBackendImage(image) {
+    if (!image) return image;
+    return {
+      id: image.id,
+      filename: image.original_name || image.filename || "Untitled",
+      type: image.mime_type || image.type || "",
+      size: image.file_size !== undefined ? image.file_size : image.size,
+      width: image.width,
+      height: image.height,
+      preview: image.preview || "",
+      uploadedAt: image.created_at || image.uploadedAt || "",
+      stored_name: image.stored_name || "",
+    };
+  }
+
+  function mapBackendImageList(response) {
+    if (!response) return response;
+    const images = Array.isArray(response) ? response : (response.images || []);
+    return {
+      images: images.map(mapBackendImage),
+      total: response.total !== undefined ? response.total : images.length,
+    };
   }
 
   // Measure image dimensions from a File using FileReader.
@@ -193,7 +222,7 @@ const API = (() => {
   }
 
   // ------------------------------------------------------------------ Real backend implementation
-  async function realRequest(path, options = {}) {
+  async function realRequest(path, options = {}, mapResponse) {
     const url = `${CONFIG.baseURL}${path}`;
     const headers = { ...options.headers };
     if (options.body && !(options.body instanceof FormData)) {
@@ -207,6 +236,9 @@ const API = (() => {
     } else {
       data = await res.text();
     }
+    if (mapResponse) {
+      data = mapResponse(data);
+    }
     return { ok: res.ok, status: res.status, json: () => Promise.resolve(data), data };
   }
 
@@ -217,15 +249,15 @@ const API = (() => {
   async function realUpload(file, preview) {
     const formData = new FormData();
     formData.append("file", file);
-    return realRequest("/api/images", { method: "POST", body: formData });
+    return realRequest("/api/images", { method: "POST", body: formData }, mapBackendImage);
   }
 
   async function realList() {
-    return realRequest("/api/images");
+    return realRequest("/api/images", {}, mapBackendImageList);
   }
 
   async function realGet(id) {
-    return realRequest(`/api/images/${encodeURIComponent(id)}`);
+    return realRequest(`/api/images/${encodeURIComponent(id)}`, {}, mapBackendImage);
   }
 
   async function realGetFile(id) {
