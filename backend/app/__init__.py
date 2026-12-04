@@ -1,0 +1,1 @@
+"""SnapZone backend application package."""
