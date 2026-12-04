@@ -1,0 +1,215 @@
+/* ==========================================================================
+   SnapZone — Design System & Base
+   Editorial Darkroom aesthetic
+   ========================================================================== */
+
+/* Design tokens */
+:root {
+  /* Backgrounds */
+  --bg: #141414;
+  --bg-panel: #1a1a1a;
+  --bg-surface: #242424;
+  --bg-hover: #2a2a2a;
+
+  /* Typography */
+  --text: #e8e8e8;
+  --text-muted: #8a8a8a;
+  --text-dim: #5a5a5a;
+  --text-accent: #bfff00;
+
+  /* Accent */
+  --accent: #bfff00;
+  --accent-hover: #aadd00;
+  --accent-muted: rgba(191, 255, 0, 0.15);
+
+  /* Borders */
+  --border: #2a2a2a;
+  --border-strong: #3a3a3a;
+
+  /* States */
+  --error: #ff5f5f;
+  --success: #00d9a0;
+  --warning: #ffb700;
+
+  /* Layout */
+  --container-width: 1200px;
+  --container-padding: 2rem;
+  --header-height: 80px;
+
+  /* Radius — minimal, deliberate */
+  --radius: 4px;
+  --radius-sm: 2px;
+
+  /* Transitions */
+  --transition: 220ms ease;
+  --transition-fast: 100ms ease;
+
+  /* Z-index */
+  --z-modal: 100;
+  --z-viewer: 200;
+  --z-notification: 300;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Accessibility */
+.skip-link {
+  position: absolute;
+  top: -10000px;
+  left: 0;
+  background: var(--accent);
+  color: #000;
+  padding: 0.6rem 1rem;
+  z-index: var(--z-notification);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 1rem;
+  left: 1rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Container */
+.container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+  width: 100%;
+}
+
+/* Typography utilities */
+.text-muted { color: var(--text-muted); }
+.text-dim { color: var(--text-dim); }
+.text-accent { color: var(--accent); }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.btn:focus-visible {
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: #000;
+  padding: 0.75rem 1.5rem;
+}
+
+.btn-accent:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.btn-accent:active:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 0.65rem 1.25rem;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background: var(--bg-surface);
+}
+
+.btn-small {
+  padding: 0.45rem 0.9rem;
+  font-size: 0.85rem;
+}
+
+.icon-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-surface);
+}
+
+/* Hidden utility */
+[hidden] { display: none !important; }
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Reveal animation for cards */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Divider */
+.divider {
+  opacity: 0.4;
+  font-size: 0.85em;
+  margin: 0 0.25em;
+  user-select: none;
+}
