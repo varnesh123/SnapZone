@@ -23,8 +23,7 @@ env/
 *.sqlite3
 
 # User uploads / storage
-storage/uploads/
-!storage/uploads/.gitkeep
+# (handled by root .gitignore with .gitkeep exception)
 
 # Python
 __pycache__/

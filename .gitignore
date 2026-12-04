@@ -25,9 +25,7 @@ env/
 *.sqlite
 *.sqlite3
 
-# User uploads / storage
-uploads/
-storage/
+# User uploads / storage (image files excluded by extension patterns below)
 *.jpg
 *.jpeg
 *.png
